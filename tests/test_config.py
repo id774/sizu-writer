@@ -264,7 +264,7 @@ class LoadConfigTest(unittest.TestCase):
                 message = self.refuse({"REQUIRE_SAME_ORIGIN": value})
 
                 self.assertIn("REQUIRE_SAME_ORIGIN", message)
-                self.assertIn("expected one of", message)
+                self.assertIn("It must be one of the following values:", message)
 
 
 class LegacyVariableTest(unittest.TestCase):

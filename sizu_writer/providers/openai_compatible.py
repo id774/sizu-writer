@@ -104,7 +104,7 @@ class OpenAICompatibleProvider:
         try:
             from openai import DefaultHttpxClient, OpenAI
         except ImportError:
-            raise InternalError("openai package missing")
+            raise InternalError("The openai package is missing.")
 
         # base_url is passed unconditionally. An empty value would let
         # the SDK fall back to its own endpoint, which is the one thing
@@ -213,21 +213,25 @@ class OpenAICompatibleProvider:
         """ Read the answer into the shape generator.py works with. """
         choices = getattr(response, "choices", None)
         if not choices:
-            raise InvalidResponseError("the answer carries no choice")
+            raise InvalidResponseError(
+                "The response does not contain any choices.")
 
         choice = choices[0]
         finish_reason = getattr(choice, "finish_reason", None)
         if not isinstance(finish_reason, str) or not finish_reason.strip():
-            raise InvalidResponseError("the answer carries no usable finish reason")
+            raise InvalidResponseError(
+                "The response does not contain a usable finish reason.")
 
         if finish_reason in TRUNCATED_REASONS:
             raise InvalidResponseError(
-                "the output was cut off (finish_reason={0}); raise "
-                "MAX_OUTPUT_TOKENS or shorten the input".format(finish_reason))
+                "The response was truncated (finish_reason={0}). Increase "
+                "MAX_OUTPUT_TOKENS or shorten the input.".format(
+                    finish_reason))
 
         content = getattr(getattr(choice, "message", None), "content", None)
         if not isinstance(content, str) or not content.strip():
-            raise InvalidResponseError("the answer carries no usable content")
+            raise InvalidResponseError(
+                "The response does not contain usable content.")
 
         usage = getattr(response, "usage", None)
         return CompletionResult(

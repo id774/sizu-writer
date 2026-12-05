@@ -113,10 +113,11 @@ def _payload(content: str, response_mode: str) -> Dict[str, Any]:
         )
     except ValueError as error:
         raise InvalidResponseError(
-            "the answer is not readable as JSON: {0}".format(error))
+            "The response could not be parsed as JSON: {0}".format(error))
 
     if not isinstance(payload, dict):
-        raise InvalidResponseError("the answer is JSON but not an object")
+        raise InvalidResponseError(
+            "The response contains valid JSON but is not a JSON object.")
     return payload
 
 
@@ -124,20 +125,24 @@ def _titles(payload: Dict[str, Any], config: Config) -> List[str]:
     """ Validate the titles and keep at most MAX_ALT_TITLES others. """
     primary = payload.get("primary_title")
     if not isinstance(primary, str) or not primary.strip():
-        raise InvalidResponseError("the answer has no usable primary_title")
+        raise InvalidResponseError(
+            "The response does not contain a usable primary_title value.")
 
     if "alternative_titles" not in payload:
-        raise InvalidResponseError("the answer has no alternative_titles")
+        raise InvalidResponseError(
+            "The response does not contain the alternative_titles field.")
 
     others = payload["alternative_titles"]
     if not isinstance(others, list):
-        raise InvalidResponseError("alternative_titles is not a list")
+        raise InvalidResponseError(
+            "The alternative_titles field does not contain a list.")
 
     kept: List[str] = []
     for title in others:
         if not isinstance(title, str):
             raise InvalidResponseError(
-                "alternative_titles holds a value that is not a string")
+                "The alternative_titles list contains a value that is not "
+                "a string.")
         title = title.strip()
         if title and title != primary.strip() and title not in kept:
             kept.append(title)
@@ -158,12 +163,13 @@ def generate_draft(input_text: str, config: Config, direction: str = "") -> Draf
 
     raw_body = payload.get("body_markdown")
     if not isinstance(raw_body, str) or not raw_body.strip():
-        raise InvalidResponseError("the answer has no usable body_markdown")
+        raise InvalidResponseError(
+            "The response does not contain a usable body_markdown value.")
 
     body, notices = normalize_body(raw_body)
     if not body:
         raise InvalidResponseError(
-            "the answer has no usable body_markdown after normalization")
+            "The body_markdown value is empty after normalization.")
 
     titles = _titles(payload, config)
 
