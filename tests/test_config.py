@@ -33,7 +33,7 @@
 #    - Load a valid MAX_POLICY_CHARS override.
 #    - Refuse a zero, negative or non-integer MAX_POLICY_CHARS.
 #    - Treat a blank MAX_POLICY_CHARS as unset.
-#    - Spend one request unless GENERATION_MAX_RETRIES says otherwise.
+#    - Make one request unless GENERATION_MAX_RETRIES says otherwise.
 #    - Treat a blank or whitespace-only value as unset.
 #    - Send no temperature unless GENERATION_TEMPERATURE is set.
 #    - Refuse a value that is not a number, naming the setting and the value.

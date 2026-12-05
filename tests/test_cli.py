@@ -7,7 +7,7 @@
 #  Description:
 #  This test suite covers the command line entry point. It checks how a
 #  memo is read from --text or from --input and that an empty or blank
-#  source is refused before a request is spent, how the --model and
+#  source is refused before a request is made, how the --model and
 #  --timeout overrides reach the generation call, and which exit code
 #  each outcome produces: 0 for a draft, 1 for a refused setting or a
 #  failed generation, and 2 for a command line argparse rejects.
@@ -36,13 +36,13 @@
 #    - Generate a draft and report success with exit status 0.
 #    - Apply the --model override to the configuration handed to the core.
 #    - Apply the --timeout override to the configuration handed to the core.
-#    - Refuse a --timeout that is not positive without spending a request.
-#    - Refuse a non-finite --timeout without spending a request.
-#    - Refuse a whitespace-only --model without spending a request.
+#    - Refuse a --timeout that is not positive without making a request.
+#    - Refuse a non-finite --timeout without making a request.
+#    - Refuse a whitespace-only --model without making a request.
 #    - Apply a --model override trimmed of surrounding whitespace.
-#    - Refuse a whitespace-only --prompt-dir without spending a request.
+#    - Refuse a whitespace-only --prompt-dir without making a request.
 #    - Apply a --prompt-dir override trimmed of surrounding whitespace.
-#    - Refuse an empty memo without spending a request.
+#    - Refuse an empty memo without making a request.
 #    - Report a generation failure as a failed run.
 #    - Name the failure class and its user message in a single log record.
 #    - Refuse a configuration that cannot address an endpoint.
@@ -51,9 +51,9 @@
 #    - Refuse a --timeout that is not a number.
 #    - Require a body for the titles command.
 #    - Run the titles command with a settled body.
-#    - Refuse an empty or whitespace-only body file before a request is spent.
-#    - Refuse a memo file that is not valid UTF-8 without spending a request.
-#    - Refuse a body file that is not valid UTF-8 without spending a request.
+#    - Refuse an empty or whitespace-only body file before a request is made.
+#    - Refuse a memo file that is not valid UTF-8 without making a request.
+#    - Refuse a body file that is not valid UTF-8 without making a request.
 #
 #  Requirements:
 #  - Python Version: 3.9 or later

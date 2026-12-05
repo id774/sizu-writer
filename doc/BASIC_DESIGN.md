@@ -495,7 +495,7 @@ Body validation runs in this order:
 
 Retries belong to the SDK through `GENERATION_MAX_RETRIES`. There is no retry
 loop in `generator.py` or in the provider. The default is zero retries, so a
-normal screen action or CLI generation spends one request. A retry repeats the
+normal screen action or CLI generation makes one request. A retry repeats the
 same configured request and never changes the endpoint or response mode. The
 outer timeout relationship is defined in section 3.1.
 

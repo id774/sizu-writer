@@ -23,7 +23,7 @@ only carries text to an endpoint and validates what comes back.
 
 Two pairs, one per command. `sizu_writer/prompts.py` reads them and assembles
 the message list. It performs no API call, so a prompt can be exercised without
-spending a request.
+making a request.
 
 `titles_system.md` deliberately repeats the title policy of `system.md` rather
 than referring to it. When only the titles are regenerated the body is already
