@@ -40,7 +40,7 @@
 #  Test Cases:
 #    - Hand the token and the base URL to the SDK.
 #    - Pass the base URL even when it is empty, so the SDK never falls back.
-#    - Spend one request by default, with the configured timeout.
+#    - Make one request by default, with the configured timeout.
 #    - Send the model, the messages and the output limit.
 #    - Ask for a JSON object under json-object mode.
 #    - Send no response format under prompt-json mode.

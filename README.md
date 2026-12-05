@@ -318,7 +318,7 @@ setting per run, so that the run which succeeds says which setting did it.
 **No fallback.** An authentication failure, a rate limit or a timeout never
 causes a request to a second endpoint. One generation uses one route, which is
 what keeps it answerable afterwards which service received the memo, which model
-replied, how many requests were spent and whose failure ended the run.
+replied, how many requests were made and whose failure ended the run.
 
 ### Asking for JSON
 
@@ -543,8 +543,8 @@ being turned into a full generation.
 
 By default, `POST /generate` also requires an `Origin` header whose host and
 port match the request `Host`. The check happens before form parsing or
-generation, so a missing, malformed or foreign Origin is answered 400 without
-spending a generation request or reflecting the submitted form. Apache must
+generation, so the server returns HTTP 400 for a missing, malformed or foreign
+Origin without making a generation request or reflecting the submitted form. Apache must
 preserve the public Host. The bundled configuration already uses
 `ProxyPreserveHost On`. Because TLS terminates at Apache, the backend scheme
 is not compared. `REQUIRE_SAME_ORIGIN=off` disables this check only for a

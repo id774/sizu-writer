@@ -179,7 +179,7 @@ Authorization: Bearer <UUID>:<secret>
 
 ### 5.2 Request accounting
 
-`GENERATION_MAX_RETRIES=0` makes each normal application operation spend one
+`GENERATION_MAX_RETRIES=0` means each normal application operation makes one
 request. Provider plan limits and rate limits are external current information
 and are not repeated here. For Sakura AI Engine, consult the
 [official documentation](https://manual.sakura.ad.jp/cloud/manual-ai-engine.html)
@@ -276,8 +276,8 @@ request reference
 Scheme equality is deliberately not a requirement: Apache terminates TLS in
 front of gunicorn, so the backend request is plain HTTP even when the
 browser's Origin is `https`. A refused request never reaches
-`sizu_writer/generator.py`, so it spends zero calls to
-`sizu_writer/providers/` and zero requests to `GENERATION_BASE_URL`. This
+`sizu_writer/generator.py`, so it makes no calls to
+`sizu_writer/providers/` and sends no requests to `GENERATION_BASE_URL`. This
 check is Web-only: `cli.py` calls `sizu_writer/generator.py` directly and
 never passes through `app.py` or this guard. With `REQUIRE_SAME_ORIGIN=off`
 this diagram is reached exactly as it was before this guard existed, and the
@@ -1066,7 +1066,7 @@ missing, unreadable, empty, blank or non-UTF-8 prompt file raises
 `tests/test_cli.py` covers the command line side of the settings: the `--model`
 and `--timeout` overrides reaching the generation, a `--timeout` that is not
 positive or not finite and a whitespace-only `--model` being refused before a
-request is spent, a `--model` override trimmed of surrounding whitespace, an
+request is made, a `--model` override trimmed of surrounding whitespace, an
 empty memo being refused the same way, a configuration that cannot address an
 endpoint ending the run with exit code 1, and exactly one `cli` logger record
 carrying the failure's class name and `error.diagnostic or error.user_message`

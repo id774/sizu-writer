@@ -67,7 +67,7 @@ sudo -u sizu .venv/bin/python -m unittest discover -s tests
 sudo -u sizu .venv/bin/python cli.py generate --text "A deployment test memo."
 ```
 
-The last command spends one request and confirms the token, the model and the
+The last command makes one request and confirms the token, the model and the
 endpoint together. A `Draft` is the success condition, not an HTTP 200.
 
 ## Start the application

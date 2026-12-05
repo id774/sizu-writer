@@ -58,7 +58,7 @@
 #      between them to one generation operation.
 #  - GENERATION_MAX_RETRIES
 #      Retries left to the SDK. Defaults to 0, so that one operation
-#      spends one request on a plan that counts them.
+#      makes one request on a plan that counts requests.
 #  - GENERATION_TEMPERATURE
 #      Sent only when set, so that a model refusing the parameter works.
 #  - MAX_OUTPUT_TOKENS

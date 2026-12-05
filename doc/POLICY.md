@@ -229,7 +229,7 @@ The settings decide where a memo is sent, so they are read strictly.
 - An option that is left out changes nothing, so an existing service unit or a
   recorded command keeps behaving as before.
 - An option value the pipeline cannot use is refused by the parser, before a
-  request is spent.
+  request is made.
 - Subcommands carry the verbs of the tool. A new mode of operation becomes a
   subcommand. It does not become a flag that changes what an existing
   subcommand means.
@@ -240,7 +240,7 @@ The settings decide where a memo is sent, so they are read strictly.
   makes correct generation impossible stops the affected request or command.
   It is not downgraded to a warning merely to continue.
 - Detect an unmet prerequisite early. A misconfiguration is refused before a
-  request is spent, not after.
+  request is made, not after.
 - Log the reason and the affected target when an error occurs.
 - Exit code semantics follow the usual UNIX/Linux conventions and stay
   consistent across the repository.
@@ -288,7 +288,7 @@ The settings decide where a memo is sent, so they are read strictly.
   a format string, so a brace or a percent sign written in it needs no
   escaping.
 - A prompt file that is missing, unreadable or empty is a configuration error,
-  refused before a request is spent. The code ships no built-in text to fall
+  refused before a request is made. The code ships no built-in text to fall
   back to, because a post written by a fallback prompt would be
   indistinguishable from one written by the intended prompt.
 - Post processing is mechanical and changes no meaning: an outer code fence, a
@@ -725,7 +725,7 @@ the license or redistribution terms that apply to it.
   `NAME=` line in `.env` behaves exactly like the absent line.
 - `.env.example` ships no placeholder credential. An empty value is honest
   about being unset. A fake token would pass a presence check and fail only
-  after a generation has been spent.
+  after a generation request has been made.
 
 ### 2.4 Dependencies and I/O
 - Runtime dependencies are declared in `requirements.txt` and pinned to a
