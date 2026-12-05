@@ -94,8 +94,8 @@ class LoadPromptTest(unittest.TestCase):
 
         error_log.assert_not_called()
         self.assertIn(path, refused.exception.diagnostic)
-        self.assertIn("prompt file missing", refused.exception.diagnostic)
-        self.assertNotIn("cannot read prompt file", refused.exception.diagnostic)
+        self.assertIn("is missing.", refused.exception.diagnostic)
+        self.assertNotIn("cannot be read.", refused.exception.diagnostic)
 
     def test_refuses_an_unreadable_prompt(self):
         with tempfile.TemporaryDirectory() as prompt_dir:
@@ -109,7 +109,7 @@ class LoadPromptTest(unittest.TestCase):
 
         error_log.assert_not_called()
         self.assertIn(path, refused.exception.diagnostic)
-        self.assertIn("cannot read prompt file", refused.exception.diagnostic)
+        self.assertIn("cannot be read.", refused.exception.diagnostic)
         self.assertNotIn("missing", refused.exception.diagnostic)
         self.assertNotIn("denied", refused.exception.diagnostic)
 

@@ -384,7 +384,7 @@ one of them present — even exported and empty — stops and names its
 replacement:
 
 ```text
-OPENAI_API_KEY is no longer supported; use GENERATION_API_TOKEN.
+OPENAI_API_KEY is no longer supported. Use GENERATION_API_TOKEN instead.
 ```
 
 The value is not quoted in the message. There is no translation, no aliasing
@@ -869,11 +869,11 @@ the cause.
 Refused before any request:
 
 ```text
-GENERATION_BACKEND is 'sakura'; expected: openai-compatible.
+GENERATION_BACKEND is 'sakura'. Specify a supported value: openai-compatible.
 GENERATION_BASE_URL is required.
 GENERATION_BASE_URL must use https.
-GENERATION_RESPONSE_MODE is 'auto'; expected one of: json-object, prompt-json.
-GENERATION_MAX_RETRIES is -1; expected zero or a positive integer.
+GENERATION_RESPONSE_MODE is 'auto'. It must be one of the following values: json-object, prompt-json.
+GENERATION_MAX_RETRIES is -1. It must be zero or a positive integer.
 ```
 
 No message quotes a secret.

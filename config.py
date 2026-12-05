@@ -200,10 +200,13 @@ def _number(name: str, default: float) -> float:
     try:
         value = float(raw)
     except ValueError:
-        raise ConfigError("{0} must be a number, got '{1}'".format(name, raw))
+        raise ConfigError(
+            "{0} must be a number. The supplied value is '{1}'.".format(
+                name, raw))
     if not math.isfinite(value):
-        raise ConfigError("{0} must be a finite number, got '{1}'".format(
-            name, raw))
+        raise ConfigError(
+            "{0} must be a finite number. The supplied value is '{1}'.".format(
+                name, raw))
     return value
 
 
@@ -213,12 +216,12 @@ def _whole(name: str, default: int, minimum: int) -> int:
     value = _number(name, float(default))
     if raw and value != int(value):
         raise ConfigError(
-            "{0} is '{1}'; expected a whole number.".format(name, raw))
+            "{0} is '{1}'. It must be a whole number.".format(name, raw))
     if value < minimum:
         expected = ("zero or a positive integer" if minimum == 0
                     else "an integer of {0} or more".format(minimum))
         raise ConfigError(
-            "{0} is {1}; expected {2}.".format(name, raw, expected))
+            "{0} is {1}. It must be {2}.".format(name, raw, expected))
     return int(value)
 
 
@@ -235,7 +238,7 @@ def _boolean(name: str, default: bool) -> bool:
         return False
 
     raise ConfigError(
-        "{0} is '{1}'; expected one of: {2}.".format(
+        "{0} is '{1}'. It must be one of the following values: {2}.".format(
             name, raw, ", ".join(TRUE_VALUES + FALSE_VALUES)))
 
 
@@ -248,8 +251,8 @@ def _validate_timeout(name: str, value: float) -> None:
     """
     if not math.isfinite(value) or value <= 0:
         raise ConfigError(
-            "{0} must be a finite number greater than zero, got {1}.".format(
-                name, value))
+            "{0} must be a finite number greater than zero. "
+            "The supplied value is {1}.".format(name, value))
 
 
 def _refuse_legacy_variables() -> None:
@@ -259,7 +262,7 @@ def _refuse_legacy_variables() -> None:
         # empty OPENAI_BASE_URL still says the host was set up for v1.
         if name in os.environ:
             raise ConfigError(
-                "{0} is no longer supported; use {1}.".format(
+                "{0} is no longer supported. Use {1} instead.".format(
                     name, LEGACY_VARIABLES[name]))
 
 
@@ -279,7 +282,8 @@ def load_config() -> Config:
     response_mode = _text("GENERATION_RESPONSE_MODE", "prompt-json")
     if response_mode not in RESPONSE_MODES:
         raise ConfigError(
-            "GENERATION_RESPONSE_MODE is '{0}'; expected one of: {1}.".format(
+            "GENERATION_RESPONSE_MODE is '{0}'. "
+            "It must be one of the following values: {1}.".format(
                 response_mode, ", ".join(RESPONSE_MODES)))
 
     timeout = _number("GENERATION_TIMEOUT", 120.0)
@@ -288,13 +292,15 @@ def load_config() -> Config:
     port = _whole("PORT", 8090, 1)
     if port > 65535:
         raise ConfigError(
-            "PORT is {0}; expected an integer of 1 to 65535.".format(port))
+            "PORT is {0}. It must be an integer from 1 to 65535.".format(
+                port))
 
     log_level_raw = _text("LOG_LEVEL", "INFO")
     log_level = log_level_raw.upper()
     if log_level not in LOG_LEVELS:
         raise ConfigError(
-            "LOG_LEVEL is '{0}'; expected one of: {1}.".format(
+            "LOG_LEVEL is '{0}'. It must be one of the following values: "
+            "{1}.".format(
                 log_level_raw, ", ".join(LOG_LEVELS)))
 
     return Config(
@@ -375,11 +381,13 @@ def validate_generation_config(config: Config) -> None:
     """
     if not config.generation_backend:
         raise ConfigError(
-            "GENERATION_BACKEND is required; expected: {0}.".format(
+            "GENERATION_BACKEND is required. Specify a supported value: "
+            "{0}.".format(
                 ", ".join(GENERATION_BACKENDS)))
     if config.generation_backend not in GENERATION_BACKENDS:
         raise ConfigError(
-            "GENERATION_BACKEND is '{0}'; expected: {1}.".format(
+            "GENERATION_BACKEND is '{0}'. Specify a supported value: "
+            "{1}.".format(
                 config.generation_backend, ", ".join(GENERATION_BACKENDS)))
 
     if not config.generation_api_token:

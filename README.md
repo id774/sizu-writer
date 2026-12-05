@@ -422,7 +422,7 @@ The `OPENAI_*` settings are not read, and a process that finds one of them in
 its environment stops at startup naming its replacement:
 
 ```text
-OPENAI_API_KEY is no longer supported; use GENERATION_API_TOKEN.
+OPENAI_API_KEY is no longer supported. Use GENERATION_API_TOKEN instead.
 ```
 
 | Earlier checkout | Now |
@@ -708,7 +708,7 @@ the endpoint did answer with one:
 
 Two cases are worth knowing by their log line rather than their screen:
 
-**`the output was cut off (finish_reason=length); raise MAX_OUTPUT_TOKENS or shorten the input`**
+**`The response was truncated (finish_reason=length). Increase MAX_OUTPUT_TOKENS or shorten the input.`**
 — the answer stopped partway, so the body is incomplete. A truncated post is not
 offered as a draft. Raise `MAX_OUTPUT_TOKENS`, or shorten a memo that was long
 enough to push the answer past it.
@@ -728,7 +728,7 @@ screen no longer suggests it. The timeout applies to the SDK request attempt,
 and the operator should read the exception type together with the elapsed and
 retry context rather than infer the cause from memo length.
 
-**`the answer is not readable as JSON: ...`** — the endpoint answered with
+**`The response could not be parsed as JSON: ...`** — the endpoint answered with
 something other than the object it was asked for. Under `json-object` that
 usually means the endpoint accepted `response_format` and ignored it. Under
 `prompt-json` it usually means the model wrote a sentence around the object.

@@ -171,7 +171,7 @@ def main() -> int:
     if arguments.model is not None:
         model = arguments.model.strip()
         if not model:
-            logger.error("--model is blank; expected a model name.")
+            logger.error("--model is blank. Specify a model name.")
             return 1
         config.generation_model = model
     # Same rule as --model: an explicit blank or whitespace-only value is a
@@ -180,7 +180,7 @@ def main() -> int:
     if arguments.prompt_dir is not None:
         prompt_dir = arguments.prompt_dir.strip()
         if not prompt_dir:
-            logger.error("--prompt-dir is blank; expected a directory.")
+            logger.error("--prompt-dir is blank. Specify a directory.")
             return 1
         config.prompt_dir = prompt_dir
 
