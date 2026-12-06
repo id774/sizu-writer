@@ -258,7 +258,7 @@ class Draft:
     alternative_titles: List[str]   # other candidates, at most MAX_ALT_TITLES
     model: str                      # the model that actually answered
     generated_at: str               # ISO 8601 time, shown only as supporting information
-    notices: List[str]              # what the inspection found; never mixed into the body
+    notices: List[str]              # Inspection findings kept separate from the body.
 ```
 
 `notices` carries findings such as "a `#` heading was demoted to `##`" or "a
