@@ -188,7 +188,7 @@ and the control panel for those limits. In sizu-writer:
 | Action | Requests |
 | --- | ---: |
 | Generating a body and its titles | 1 |
-| Regenerating the titles of a settled body | 1 |
+| Regenerating titles for a finalized post body | 1 |
 | One SDK retry | 1 more |
 | A resubmission in the browser | 1 each |
 
@@ -656,7 +656,7 @@ check and is kept as itself on the `CompletionResult`.
 
 1. Assemble the messages for a body or for titles, from an optional trailing
    `direction` argument (default `""`) together with the memo and, for title
-   regeneration, the settled body.
+   regeneration, the finalized post body.
 2. Call `GenerationProvider.complete()` once, whether or not a direction was
    given: a nonblank direction changes what the messages say, never how many
    requests are made.
@@ -665,7 +665,7 @@ check and is kept as itself on the `CompletionResult`.
    mechanically, and refuse it if normalization leaves no usable body.
 5. Validate the title fields, including the required `alternative_titles` list,
    then drop blank and duplicate candidates and keep at most `MAX_ALT_TITLES`.
-6. Return a `Draft`. Title regeneration keeps the already settled body
+6. Return a `Draft`. Title regeneration keeps the already finalized post body
    unchanged, whatever the direction says.
 
 It handles no HTTP client, no authentication, no base URL and no SDK exception.
@@ -743,7 +743,7 @@ nothing usable remains. Both generation modes require a non-empty
 `primary_title` and the `alternative_titles` field itself. That field must be a
 list containing strings only. Blank alternatives, duplicates and repeats of the
 primary title are dropped, and at most `MAX_ALT_TITLES` are kept. Title
-regeneration does not normalize or rewrite the already settled body.
+regeneration does not normalize or rewrite the already finalized post body.
 
 ---
 
@@ -849,7 +849,7 @@ the cause.
 | --- | --- | ---: |
 | `UpstreamConnectionError` | DNS, TLS or connection failure | 502 |
 | `UpstreamTimeoutError` | an SDK request attempt times out | 504 |
-| `UpstreamStatusError` | a 4xx or 5xx answer | 502 |
+| `UpstreamStatusError` | an HTTP 4xx or 5xx response | 502 |
 | `InvalidResponseError` | bad JSON, a missing field, a truncated answer | 502 |
 | `InternalError` | a configuration or implementation failure | 500 |
 

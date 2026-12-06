@@ -33,9 +33,9 @@ to hand it a credential. That is a line drawn in the design, not a feature left
 for later. See [doc/POLICY.md](doc/POLICY.md).
 
 The generation core is independent from Flask, so `app.py` and `cli.py` run
-exactly the same code. The quality of the output is settled with `cli.py`,
-before any screen is involved: prompts are what this kind of system iterates on,
-and iterating on them through a browser is slower for no gain.
+exactly the same code. Output quality is evaluated using `cli.py`, before any
+screen is involved: prompts are what this kind of system iterates on, and
+iterating on them through a browser is slower for no gain.
 
 The repository is written in English — the code, the comments, the screens, the
 documents and the prompts. Only the generated post is Japanese, because the
@@ -196,11 +196,11 @@ line out and emptying it mean the same thing.
 | `GENERATION_API_TOKEN` | **required** | API key or Bearer token of the endpoint. A missing token is reported to the log and to the operator, never to the screen. |
 | `GENERATION_BASE_URL` | **required** | Base URL of the endpoint, including the version path and stopping before the resource name. It must be an absolute `https` URL with a host, no embedded whitespace, and a port from 1 to 65535 when one is written explicitly. |
 | `GENERATION_MODEL` | **required** | Model used for generation. No default is shipped: the available models differ per endpoint and change over time. |
-| `GENERATION_RESPONSE_MODE` | `prompt-json` | How a structured answer is asked for: `json-object` or `prompt-json`. See [Asking for JSON](#asking-for-json). |
+| `GENERATION_RESPONSE_MODE` | `prompt-json` | How to request a structured response: `json-object` or `prompt-json`. See [Asking for JSON](#asking-for-json). |
 | `GENERATION_TIMEOUT` | `120` | Seconds the SDK waits in each phase of a request attempt: connecting, writing, waiting for a read and acquiring a pooled connection. It is not a limit on the total time of the operation. Raising it means revisiting the outer timeouts described in [Timeouts that agree with each other](#timeouts-that-agree-with-each-other). |
 | `GENERATION_MAX_RETRIES` | `0` | Retry attempts the SDK may make after the initial endpoint request. `0` means one endpoint request per generation operation. See [One action, one request](#one-action-one-request). |
 | `GENERATION_TEMPERATURE` | not sent | Sent only when set, so that a model refusing the parameter still runs. |
-| `MAX_OUTPUT_TOKENS` | `6000` | Upper bound of one answer. Enough for a few thousand Japanese characters and the titles. |
+| `MAX_OUTPUT_TOKENS` | `6000` | Maximum number of output tokens per response. Enough for a few thousand Japanese characters and the titles. |
 | `MAX_INPUT_CHARS` | `4000` | Upper bound of the memo field using the browser textarea length: UTF-16 code units after textarea newline normalization. The server applies the same limit. |
 | `MAX_POLICY_CHARS` | `2000` | Upper bound of the optional Web Direction field, using the same browser textarea length as `MAX_INPUT_CHARS`. The server applies the same limit. |
 | `REQUIRE_SAME_ORIGIN` | `on` | Require Web `POST /generate` requests to carry an `Origin` whose host and port match the request `Host`. Accepted booleans, case-insensitively: `1/0`, `true/false`, `yes/no`, `on/off`. Turn it off only for a controlled non-browser client intentionally posting the form endpoint. |
@@ -360,7 +360,7 @@ difference between a predictable monthly total and one that drifts.
 | Action | Requests |
 |---|---:|
 | Generating a body and its titles | 1 |
-| Regenerating the titles of a settled body | 1 |
+| Regenerating titles for a finalized post body | 1 |
 | One SDK retry | 1 more |
 | A resubmission in the browser | 1 each |
 
@@ -537,9 +537,9 @@ candidates and the whole post body, each with its own copy button.
 
 Generation and regeneration share one endpoint, so the form always posts to the
 same place. Which one runs is decided by the submit button that was pressed. A
-title-only request requires the settled body carried by the result form. If that
-body is missing or blank, the request is refused with status 400 rather than
-being turned into a full generation.
+title-only request requires the finalized post body submitted with the result
+form. If that body is missing or blank, the request is refused with status 400
+rather than being turned into a full generation.
 
 By default, `POST /generate` also requires an `Origin` header whose host and
 port match the request `Host`. The check happens before form parsing or
@@ -552,7 +552,8 @@ controlled non-browser client intentionally posting the existing HTML form
 endpoint. It does not turn the endpoint into a public API and does not
 replace authentication or rate limiting.
 
-Any other address answers 404, and a method an address does not accept answers 405.
+Requests to any other URL receive HTTP 404. Requests using an unsupported HTTP
+method receive HTTP 405.
 Both keep their own status rather than being reported as a server failure, so a
 browser asking for `/favicon.ico` costs a note in the log instead of a
 traceback. Neither page, nor the 413 page for an oversized request, offers a
@@ -566,13 +567,13 @@ instructions for this generation only: a focus, a length, a tone, something to
 leave out, a title preference. It is blank by default, which means the usual
 generation with no additional instruction. A nonblank Direction is sent to the
 configured endpoint together with the memo, for full generation and for
-title-only regeneration alike, and is kept across regeneration and a
-correctable retry the same way the memo is. It carries no new fact of its own —
-new material still belongs in the memo — is over `MAX_POLICY_CHARS` refused
-with status 400 before a request is made, and is never written to disk, a
-session, a cookie or the application log. Starting a new one from the input
-screen clears it. A custom `PROMPT_DIR` that does not use the `{{direction}}`
-placeholder keeps working exactly as before. See
+title-only regeneration alike, and is preserved during regeneration and retries
+after input correction, just like the memo. New factual information still
+belongs in the memo. If the Direction exceeds `MAX_POLICY_CHARS`, the
+application returns HTTP 400 before sending a request. The Direction is never
+written to disk, a session, a cookie or the application log. Starting a new one
+from the input screen clears it. A custom `PROMPT_DIR` that does not use the
+`{{direction}}` placeholder keeps working exactly as before. See
 [doc/PROMPTS.md](doc/PROMPTS.md).
 
 The copy buttons use the clipboard API when the page is served over HTTPS, and
@@ -588,10 +589,10 @@ A failure to copy leaves the text selected rather than silently doing nothing.
 5. Paste both into the posting form of Shizuka na Internet.
 6. Read it once more and publish.
 
-If title generation fails, the error page keeps the settled body, its notices
-and retries title-only generation when the user asks to try again. It does
-not regenerate the body. Regenerating the whole draft computes fresh notices
-for the new body instead of keeping the old ones.
+If title generation fails, the error page keeps the finalized post body, its
+notices and retries title-only generation when the user asks to try again. It
+does not regenerate the body. Regenerating the whole draft computes fresh
+notices for the new body instead of keeping the old ones.
 
 Steps 5 and 6 are the person's. Nothing in this system reaches the posting site.
 
@@ -614,8 +615,8 @@ takes effect on the next request with no restart.
 
 A prompt file that is missing, unreadable, empty or whitespace-only stops the
 generation before any API request is made. There is no built-in fallback
-prompt. Placeholder substitution treats the memo, the settled body and the
-optional Direction literally, so text such as `{{body}}` typed in a memo is
+prompt. Placeholder substitution treats the memo, the finalized post body and
+the optional Direction literally, so text such as `{{body}}` typed in a memo is
 data rather than another round of template syntax.
 
 The policy they encode comes from the requirements: keep the concrete scene and
@@ -671,12 +672,12 @@ exactly once.
 | What is shown | Status | Usually means |
 |---|---|---|
 | Enter a memo first. | 400 | The input was empty or blank |
-| There is no post body to regenerate titles for. Generate the whole draft first. | 400 | A title-only request did not carry a settled body |
+| There is no post body to regenerate titles for. Generate the whole draft first. | 400 | A title-only request did not include a finalized post body |
 | The memo is too long. | 400 | Over `MAX_INPUT_CHARS` |
 | The direction is too long. | 400 | Over `MAX_POLICY_CHARS` |
 | This request must be submitted from this site. | 400 | `POST /generate` lacked a valid same-origin `Origin` while `REQUIRE_SAME_ORIGIN` is enabled |
 | The generation service could not be reached. | 502 | DNS, network or a wrong `GENERATION_BASE_URL` |
-| The generation service answered with an error. | 502 | A 4xx or 5xx answer: a bad token, no quota, a rate limit, an unknown model |
+| The generation service returned an error. | 502 | An HTTP 4xx or 5xx response: a bad token, no quota, a rate limit, an unknown model |
 | Generation took too long and was stopped. | 504 | The SDK reported a request-attempt timeout |
 | The result could not be read. | 502 | The answer was not the expected object, lacked required response metadata such as a usable `finish_reason`, or was cut off |
 | That page does not exist. | 404 | An address the application does not serve |
@@ -791,7 +792,7 @@ It exits with status 0 only when all tests pass, which is what a CI step should 
 The repository root must be the working directory, because the tests import the
 top level modules (`config`, `app`, `sizu_writer`) from there. Running a file
 directly as `python tests/test_config.py` fails with `ModuleNotFoundError`,
-since then only `tests/` lands on the import path. Always go through
+since then only `tests/` is added to the import path. Always go through
 `python -m unittest`.
 
 Narrower selections use the same runner:
@@ -809,7 +810,7 @@ Narrower selections use the same runner:
 | `test_prompts.py` | prompt loading, refusal of missing/unreadable/blank prompts before a request with the diagnostic carried by `InternalError` rather than a library log, `{{direction}}` substitution alongside `{{input}}` and `{{body}}`, literal placeholder substitution, and unknown-placeholder preservation |
 | `test_generator.py` | building a `Draft` from a `CompletionResult`, both response modes, a fenced answer, refusal of prose around the object and of any fragment extraction, the title limit, the optional direction argument reaching both prompt builders, notice preservation through `regenerate_titles()`, and sanitized `InvalidResponseError` diagnostics raised without a generator-level log |
 | `test_formatter.py` | fence removal, preservation of language-labelled literal fences and of blank runs between indented code lines, heading demotion, blank and whitespace-only line collapsing, preservation of leading indentation and of a 4-space indented fence marker as code rather than a fence, and detection that rewrites nothing |
-| `test_web.py` | the screens, input limits, regeneration of the titles alone, refusal of title-only regeneration without a settled body and its return to full generation, preservation of the title-only operation, its exact body and its notices across both a generation failure and a correctable memo validation error, that a full regeneration ignores submitted notices, that a failure does not expose its cause, that a timeout does not blame the memo, the one request reference and exactly one sanitized application log record per failure, the optional Direction field's validation, propagation and retry preservation, the memo and Direction cleared together, that the 404, 405 and 413 error pages carry no generation retry control while a retryable generation error still does, and the default-on same-origin `Origin` guard — accepted and rejected authorities, no form reflection or raw `Origin` in the log on rejection, and the `REQUIRE_SAME_ORIGIN=off` escape hatch |
+| `test_web.py` | the screens, input limits, regeneration of the titles alone, refusal of title-only regeneration without a finalized post body and its return to full generation, preservation of the title-only operation, its exact body and its notices across both a generation failure and a correctable memo validation error, that a full regeneration ignores submitted notices, that a failure does not expose its cause, that a timeout does not blame the memo, the one request reference and exactly one sanitized application log record per failure, the optional Direction field's validation, propagation and retry preservation, the memo and Direction cleared together, that the 404, 405 and 413 error pages carry no generation retry control while a retryable generation error still does, and the default-on same-origin `Origin` guard — accepted and rejected authorities, no form reflection or raw `Origin` in the log on rejection, and the `REQUIRE_SAME_ORIGIN=off` escape hatch |
 | `test_cli.py` | reading the memo from `--text` or `--input`, refusal of an empty one, the `--model`, `--timeout` and `--prompt-dir` overrides, the refusal of a timeout that is not positive or not finite and of a whitespace-only model or prompt directory, non-UTF-8 memo and body files, the exit codes, and exactly one sanitized failure log record naming the failure and its message |
 
 `test_web.py` imports `app` inside an environment replaced by `TEST_ENVIRONMENT`
