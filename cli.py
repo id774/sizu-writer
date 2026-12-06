@@ -30,11 +30,11 @@
 #  - --text TEXT / --input FILE
 #      Source memo, given directly or read from a file.
 #  - --body FILE
-#      Body handed to the titles command.
+#      Body supplied to the titles command.
 #  - --model NAME / --prompt-dir DIR / --timeout SECONDS
-#      Override the matching setting for this invocation. --timeout is
-#      held to the same rule GENERATION_TIMEOUT is read under: a finite
-#      number greater than zero. --model and --prompt-dir are each
+#      Override the matching setting for this invocation. --timeout must
+#      be a finite number greater than zero, just like GENERATION_TIMEOUT.
+#      --model and --prompt-dir are each
 #      trimmed of surrounding whitespace, and an explicit value that is
 #      blank once trimmed is refused rather than silently left as no
 #      override. The API token and the base URL have no option on
@@ -47,7 +47,7 @@
 #  Exit Codes:
 #  - 0: The draft was generated and printed. Also what -h and -v return.
 #  - 1: The command failed: a setting or an option was refused, the
-#       generation settings cannot address an endpoint, the memo could
+#       generation settings are invalid, the memo could
 #       not be read or was empty, or the endpoint did not return a
 #       usable draft.
 #  - 2: The command line was rejected by argparse, for example an

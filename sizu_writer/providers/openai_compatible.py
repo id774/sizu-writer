@@ -210,7 +210,7 @@ class OpenAICompatibleProvider:
         return round(time.monotonic() - started, 1)
 
     def _result(self, response: Any, config: Config) -> CompletionResult:
-        """ Read the answer into the shape generator.py works with. """
+        """ Convert the response into the format used by generator.py. """
         choices = getattr(response, "choices", None)
         if not choices:
             raise InvalidResponseError(

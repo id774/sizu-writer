@@ -45,7 +45,7 @@
 #    - Refuse an empty memo without making a request.
 #    - Report a generation failure as a failed run.
 #    - Name the failure class and its user message in a single log record.
-#    - Refuse a configuration that cannot address an endpoint.
+#    - Reject an invalid generation configuration.
 #    - Require a subcommand, which argparse rejects with exit status 2.
 #    - Refuse --text and --input given at once.
 #    - Refuse a --timeout that is not a number.
