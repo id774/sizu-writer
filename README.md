@@ -39,7 +39,8 @@ iterating on them through a browser is slower for no gain.
 
 The repository is written in English — the code, the comments, the screens, the
 documents and the prompts. Only the generated post is Japanese, because the
-medium is. The few Japanese strings that remain in the source are load bearing.
+medium is. The few Japanese strings that remain in the source must be preserved
+literally.
 See [The Japanese that stays](#the-japanese-that-stays).
 
 - Requirements: [doc/REQUIREMENTS.md](doc/REQUIREMENTS.md)
@@ -61,9 +62,9 @@ See [The Japanese that stays](#the-japanese-that-stays).
 - **An optional Direction for this generation only**: a field below the memo for
   a focus, a length, a tone or a title preference that applies to one run and is
   never saved
-- **Any OpenAI compatible endpoint, named out loud**: Sakura AI Engine, OpenAI
-  or another service, chosen by setting `GENERATION_BASE_URL`. There is no
-  default endpoint and no fallback to one
+- **Explicit selection of an OpenAI-compatible endpoint**: Sakura AI Engine,
+  OpenAI or another service, chosen by setting `GENERATION_BASE_URL`. There is
+  no default endpoint and no fallback to one
 - **Structured answer**: the endpoint is asked for a JSON object, so the body
   and the titles arrive as separate fields rather than being cut out of prose by
   heuristic
@@ -74,8 +75,8 @@ See [The Japanese that stays](#the-japanese-that-stays).
   reinstall
 - **Copy without picking**: the body and each title have their own copy button,
   and the copied text never carries a label or an explanation from the screen
-- **Regenerate at two scales**: the whole draft, or the titles alone against a
-  body already settled
+- **Two regeneration options**: regenerate the entire draft or only the titles,
+  keeping the existing body unchanged when regenerating only the titles
 - **Mechanical cleanup only**: an outer unlabelled, `markdown` or `md` code
   fence, a `#` heading and runs of blank lines outside indented code are
   rewritten. A single code block with another language label and the blank lines
@@ -86,7 +87,7 @@ See [The Japanese that stays](#the-japanese-that-stays).
 - **The token stays in the process**: it reaches neither a template, nor
   JavaScript, nor an error page
 - **Deployable as is**: `systemd` and Apache examples in [deploy/](deploy), a
-  `Procfile` for a platform that wants one
+  `Procfile` for platforms that use it
 
 ## Requirements
 
