@@ -11,15 +11,15 @@
 #  unchanged on a workstation and on a server behind Apache.
 #
 #  The settings are provider neutral. Using the openai package as a
-#  client and talking to OpenAI the company are two different things, so
-#  nothing here treats OpenAI as the endpoint a blank setting falls back
-#  to: GENERATION_BASE_URL is required and has no default. An endpoint
-#  reached by accident is worse than one that refuses to start.
+#  client does not imply using the OpenAI service. A blank endpoint
+#  setting does not select OpenAI by default. GENERATION_BASE_URL is
+#  required and has no default. Failing to start is preferable to
+#  contacting an unintended endpoint.
 #
 #  The module exposes the dataclass Config, load_config() which builds a
 #  Config from os.environ, and validate_generation_config() which
-#  refuses a configuration that cannot address an endpoint. The split
-#  exists so that 'cli.py --version' and the test suite run without a
+#  rejects a configuration without valid settings for an API endpoint.
+#  The split exists so that 'cli.py --version' and the test suite run without a
 #  token, while every path that reaches the API passes the second stage.
 #  Nothing here performs network access or touches the file system
 #  beyond reading .env. The API token never reaches __repr__.
@@ -49,8 +49,8 @@
 #      Model used for generation. Required. No default is shipped,
 #      because the available models differ per endpoint.
 #  - GENERATION_RESPONSE_MODE
-#      How a structured answer is asked for: 'json-object' sends
-#      response_format, 'prompt-json' asks in the prompt alone.
+#      Select how to request a structured response. 'json-object' sends
+#      response_format, and 'prompt-json' requests it only in the prompt.
 #      Defaults to prompt-json.
 #  - GENERATION_TIMEOUT
 #      Seconds allowed for each SDK request attempt. Defaults to 120.
@@ -118,28 +118,28 @@ try:
 except ImportError:
     load_dotenv = None
 
-# Wire protocols this version can speak. A backend is added by writing
-# a provider module and naming it here and in sizu_writer/providers.
+# This version supports the following wire protocols. To add a backend,
+# write a provider module and name it here and in sizu_writer/providers.
 # See doc/DETAILED_DESIGN_GENERATION_API.md.
 GENERATION_BACKENDS = ("openai-compatible",)
 
-# How a structured answer is asked for. There is no 'auto': deciding
-# between the two by trying one and retrying with the other turns one
-# operation into two requests.
+# These modes determine how to request a structured response. There is no
+# 'auto' mode because trying one mode and retrying with the other would
+# turn one operation into two requests.
 RESPONSE_MODES = ("json-object", "prompt-json")
 
 # Accepted values of LOG_LEVEL, matched case-insensitively. An unknown
-# value is refused rather than read as INFO, so a typo in the setting is
-# reported instead of quietly changing what the log shows.
+# value is rejected instead of being treated as INFO, so a typo in the
+# setting is reported instead of silently changing the log output.
 LOG_LEVELS = ("CRITICAL", "FATAL", "ERROR", "WARNING", "WARN", "INFO",
               "DEBUG", "NOTSET")
 
 TRUE_VALUES = ("1", "true", "yes", "on")
 FALSE_VALUES = ("0", "false", "no", "off")
 
-# The settings these replaced. They are refused rather than translated,
-# because a host with a stale OPENAI_API_KEY exported would otherwise
-# keep working against an endpoint nobody chose.
+# The previous setting names are rejected rather than mapped to their
+# replacements, because a host with an old OPENAI_API_KEY still exported
+# would otherwise continue using an endpoint that was not explicitly chosen.
 LEGACY_VARIABLES = {
     "OPENAI_API_KEY": "GENERATION_API_TOKEN",
     "OPENAI_BASE_URL": "GENERATION_BASE_URL",
