@@ -53,10 +53,11 @@ It does not extend to:
 The same idea may later feed an article. That is not prevented. But no point,
 explanation, evidence or generalization is added in anticipation of it.
 
-The grain of the material decides the length. What one line on a microblog would
-exhaust stays short here rather than being inflated to fill the medium, and what
-has research, a systematic argument or a reproducible procedure at its centre is
-written as the memo carries it, without the argument such an article would need.
+The content determines the length of the post. What one line on a microblog
+would exhaust stays short here rather than being inflated to fill the medium,
+and what has research, a systematic argument or a reproducible procedure at its
+centre is written as the memo carries it, without the argument such an article
+would need.
 Being unfinished, reaching no conclusion and concerning the writer alone are
 none of them reasons to treat a text as unsuited to this medium.
 
