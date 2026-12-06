@@ -46,12 +46,12 @@
 #    - Send no response format under prompt-json mode.
 #    - Send no temperature unless it is set, and send it when it is.
 #    - Never stream.
-#    - Normalize a well formed answer, including the usage counters.
+#    - Normalize a well-formed response, including the usage counters.
 #    - Record operation elapsed next to the per-attempt timeout setting.
 #    - Accept an answer that carries no usage.
 #    - Fall back to the configured model name when the answer names none.
 #    - Refuse an answer without a choice.
-#    - Refuse an empty content, and a content that is not a string.
+#    - Reject empty content and content that is not a string.
 #    - Refuse an answer cut off by the output limit.
 #    - Refuse an answer without a usable finish reason.
 #    - Accept an unknown non-empty finish reason.

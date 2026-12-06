@@ -60,7 +60,7 @@
 #      Retries left to the SDK. Defaults to 0, so that one operation
 #      makes one request on a plan that counts requests.
 #  - GENERATION_TEMPERATURE
-#      Sent only when set, so that a model refusing the parameter works.
+#      Sent only when set, so that models that reject this parameter can be used.
 #  - MAX_OUTPUT_TOKENS
 #      Upper bound of one response. Defaults to 6000.
 #  - MAX_INPUT_CHARS
