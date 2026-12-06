@@ -55,7 +55,7 @@ independently of this setting. Keep `PORT=8090` when using those files
 unchanged. To use another port, change the gunicorn bind and the Apache
 upstream to that port before enabling the deployment.
 
-The legacy `OPENAI_*` variables are refused. Check that none survives in the
+The legacy `OPENAI_*` variables are rejected. Check that none survives in the
 unit's `EnvironmentFile`, in the service account's shell profile or in the
 environment systemd inherits, because a process finding one stops at startup.
 

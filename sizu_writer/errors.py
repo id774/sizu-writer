@@ -108,9 +108,9 @@ class UpstreamTimeoutError(SizuWriterError):
 
 
 class UpstreamStatusError(SizuWriterError):
-    """ Raised on a 4xx or 5xx answer, including auth and rate limits. """
+    """ Raised when the service returns an HTTP 4xx or 5xx response, including authentication and rate limit errors. """
 
-    user_message = "The generation service answered with an error. Try again in a while."
+    user_message = "The generation service returned an error. Try again in a while."
     status_code = 502
 
 

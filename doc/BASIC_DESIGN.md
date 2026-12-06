@@ -282,10 +282,10 @@ class SizuWriterError(Exception):
 | `EmptyInputError` | Empty or blank input | Enter a memo first. | 400 | INFO |
 | `InputTooLongError` | Input beyond `MAX_INPUT_CHARS` | The memo is too long. Keep it within N characters. | 400 | INFO |
 | `DirectionTooLongError` | Optional Direction beyond `MAX_POLICY_CHARS` | The direction is too long. Keep it within N characters. | 400 | INFO |
-| `EmptyBodyError` | Title-only generation without a non-blank settled body | There is no post body to regenerate titles for. Generate the whole draft first. | 400 | INFO |
+| `EmptyBodyError` | Title-only generation without a non-blank finalized post body | There is no post body to regenerate titles for. Generate the whole draft first. | 400 | INFO |
 | `UpstreamConnectionError` | Connection, DNS or TLS failure | The generation service could not be reached. Try again in a while. | 502 | ERROR |
 | `UpstreamTimeoutError` | SDK request attempt times out | Generation took too long and was stopped. Generate it once more, or try again in a while. | 504 | ERROR |
-| `UpstreamStatusError` | 4xx / 5xx, auth failure, rate limit | The generation service answered with an error. Try again in a while. | 502 | ERROR |
+| `UpstreamStatusError` | 4xx / 5xx, auth failure, rate limit | The generation service returned an error. Try again in a while. | 502 | ERROR |
 | `InvalidResponseError` | Bad JSON, missing field, empty body, truncated output | The result could not be read. Generate it once more. | 502 | ERROR |
 | `InternalError` | A prompt file is missing, unreadable, not valid UTF-8, empty or blank, or another unexpected internal failure occurs | The server failed to handle the request. | 500 | ERROR |
 
@@ -381,10 +381,10 @@ def regenerate_titles(input_text: str, body: str, config: Config, direction: str
 returns. It never receives a `notices` argument. `regenerate_titles()` does not
 touch the body, so it cannot recompute the notices `normalize_body()` found for
 it earlier — an already-demoted heading, for instance, cannot be rediscovered
-from the settled body. It therefore accepts the caller's existing `notices` and
-carries them into the returned `Draft` unchanged, defaulting to an empty list
-when the caller omits the argument, which keeps every existing caller,
-including `cli.py`, unaffected.
+from the finalized post body. It therefore accepts the caller's existing
+`notices` and carries them into the returned `Draft` unchanged, defaulting to an
+empty list when the caller omits the argument, which keeps every existing
+caller, including `cli.py`, unaffected.
 
 `direction` is an optional trailing argument on both functions, defaulting to
 an empty string. An existing caller that does not pass one, including every
@@ -463,9 +463,9 @@ the first configured number of remaining alternatives is retained.
 #### 5.4.3 Validating the answer
 
 Before title-only regeneration builds a prompt, `regenerate_titles()` requires
-the settled body to be a string with at least one non-whitespace character. An
-unusable body raises `EmptyBodyError` before message assembly or a provider call.
-It is never treated as a request to generate a whole draft.
+the finalized post body to be a string with at least one non-whitespace
+character. An unusable body raises `EmptyBodyError` before message assembly or a
+provider call. It is never treated as a request to generate a whole draft.
 
 The check may inspect stripped text to decide whether content exists, but it does
 not strip or normalize the body itself. The exact body is handed to
@@ -597,8 +597,9 @@ The Flask application. Four routes.
   handling the error.
 - `MAX_CONTENT_LENGTH` is set in `app.py` to 1 MiB and keeps an oversized POST
   from reaching the application logic.
-- An address the application does not serve answers 404, and a method an address
-  does not accept answers 405, each on `error.html` with wording of its own.
+- Requests to URLs that the application does not serve receive HTTP 404.
+  Requests using unsupported HTTP methods receive HTTP 405. Both use
+  `error.html` with a message specific to the error.
   Flask looks a handler up along the class hierarchy, so without one for
   `HTTPException` a routing failure reached the handler for `Exception`: a
   browser asking for `/favicon.ico` was logged as a traceback and answered 500.
@@ -822,10 +823,10 @@ click
 ### 7.5 Errors
 
 - A correctable form error (an empty memo, an overlong memo, an overlong
-  Direction, or title-only generation without a settled body) re-renders the
-  input screen with the memo and the Direction intact and the message on top.
-  A viable title-only operation — a usable settled body submitted with the
-  memo — keeps that exact body, its notices and `mode=titles`, so the
+  Direction, or title-only generation without a finalized post body) re-renders
+  the input screen with the memo and the Direction intact and the message on
+  top. A viable title-only operation — a usable finalized post body submitted
+  with the memo — keeps that exact body, its notices and `mode=titles`, so the
   corrected memo still regenerates titles only. Without a usable body the
   screen falls back to `mode=full`, since there is nothing to regenerate
   titles for. Neither case retries generation automatically.
