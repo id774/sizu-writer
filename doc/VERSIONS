@@ -1,6 +1,11 @@
 sizu-writer Repository Version History
 ======================================
 
+v1.1.2 (Release Date: TBD)
+--------------------------
+- Improve English in documentation, source comments, and diagnostic messages,
+  and clarify repository maintenance policies.
+
 v1.1.1 (2026-11-24)
 -------------------
 - Clarify repository policy governance and agent pull request workflows.
