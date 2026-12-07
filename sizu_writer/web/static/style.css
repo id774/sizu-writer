@@ -50,7 +50,7 @@ button:hover { background: #eaeaea; }
 /* The generation / regeneration action is the primary control on each
    screen: Copy and Clear stay the generic button above. The color pair
    is reply-writer's existing primary submit pair, applied here to the
-   same kind of action; the size and radius stay this layout's own. */
+   same kind of action. The size and radius stay this layout's own. */
 button[type="submit"] {
   background: #1c4f7c;
   border-color: #1c4f7c;
