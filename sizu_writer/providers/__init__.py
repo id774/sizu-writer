@@ -127,7 +127,7 @@ def build_provider(config: Config) -> GenerationProvider:
     loader = BACKENDS.get(config.generation_backend)
     if loader is None:
         raise InternalError(
-            "GENERATION_BACKEND '{0}' has no provider; known: {1}".format(
+            "GENERATION_BACKEND '{0}' has no provider. Known providers: {1}".format(
                 config.generation_backend, ", ".join(sorted(BACKENDS))))
     return loader()()
 
