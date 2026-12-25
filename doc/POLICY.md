@@ -693,7 +693,7 @@ the license or redistribution terms that apply to it.
 - The shebang is `#!/usr/bin/env python`. Do not write `python3`.
 - The encoding header `# -*- coding: utf-8 -*-` follows the shebang.
 - Every module starts with the header block used across id774 repositories, in
-  the order given under [Documentation and Versioning](#documentation-and-versioning).
+  the order given under [Documentation and Versioning](#26-documentation-and-versioning).
 - Comments are written in English, in the imperative, and stay short, avoiding
   a redundant lead-in such as `# Function to ...`.
 - A comment preserves a reason, constraint, non-obvious intent, or decision that
